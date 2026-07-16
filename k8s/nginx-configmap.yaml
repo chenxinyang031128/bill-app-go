@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bill-web-nginx
+  namespace: learn
+data:
+  default.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        # 所有请求代理到 Go 后端（后端已集成静态文件服务）
+        location / {
+            proxy_pass http://bill-app-svc:80;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_connect_timeout 10s;
+            proxy_read_timeout 30s;
+        }
+    }

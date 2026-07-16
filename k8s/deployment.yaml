@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bill-app
+  namespace: learn
+  labels:
+    app: bill-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bill-app
+  template:
+    metadata:
+      labels:
+        app: bill-app
+    spec:
+      containers:
+        - name: bill-app
+          image: 10.255.133.215:80/library/bill-app:v3
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: bill-app-config
+            - secretRef:
+                name: bill-app-secret
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

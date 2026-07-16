@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bill-web-svc
+  namespace: learn
+  labels:
+    app: bill-web
+spec:
+  selector:
+    app: bill-web
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP
+      nodePort: 30080
+  type: NodePort

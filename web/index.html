@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政务云账单管理平台</title>
+<script src="/js/vendor/tailwind.min.js"></script>
+<script src="/js/vendor/chart.umd.min.js"></script>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div style="padding:20px 20px 8px;color:#fff;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-size:16px;font-weight:700;letter-spacing:1px" class="sidebar-text">☁ 政务云账单</div>
+      <div style="font-size:11px;color:#6b9fd4;margin-top:4px" class="sidebar-text">Bill Management Platform</div>
+    </div>
+    <span style="cursor:pointer;font-size:16px;opacity:.6" onclick="toggleSidebar()" title="收起侧栏">◀</span>
+  </div>
+  <div style="height:1px;background:rgba(255,255,255,.1);margin:12px 20px"></div>
+  <div class="sidebar-item active" data-page="dashboard" onclick="goPage('dashboard')"><span>📊</span><span class="sidebar-text">账单总览</span></div>
+  <div class="sidebar-item" data-page="projects" onclick="goPage('projects')"><span>📁</span><span class="sidebar-text">项目管理</span></div>
+  <div class="sidebar-item" data-page="catalog" onclick="goPage('catalog')"><span>📋</span><span class="sidebar-text">服务目录</span></div>
+  <div class="sidebar-item" data-page="usage" onclick="goPage('usage')"><span>📈</span><span class="sidebar-text">资源用量</span></div>
+  <div class="sidebar-item" data-page="config" onclick="goPage('config')"><span>⚙️</span><span class="sidebar-text">账单配置</span></div>
+  <div class="sidebar-item" data-page="bills" onclick="goPage('bills')"><span>💳</span><span class="sidebar-text">账单生成</span></div>
+  <div class="sidebar-item" data-page="review" onclick="goPage('review')"><span>✅</span><span class="sidebar-text">账单审核</span></div>
+  <div class="sidebar-item" onclick="importGovcloudExcel()"><span>📥</span><span class="sidebar-text">一键导入</span></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;padding:12px;border-top:1px solid rgba(255,255,255,.1)">
+    <div class="sidebar-item" data-page="backup" onclick="goPage('backup')" style="border-left:none;padding:8px 8px"><span>💾</span><span class="sidebar-text">数据备份</span></div>
+  </div>
+</div>
+
+<div class="main" id="mainContent"></div>
+<div id="modalRoot"></div>
+<div id="toastContainer" style="position:fixed;top:20px;right:20px;z-index:200;display:flex;flex-direction:column;gap:8px"></div>
+<input type="file" id="hiddenFileInput" style="display:none">
+
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

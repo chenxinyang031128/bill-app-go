@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bill-web
+  namespace: learn
+  labels:
+    app: bill-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bill-web
+  template:
+    metadata:
+      labels:
+        app: bill-web
+    spec:
+      containers:
+        - name: nginx
+          image: 10.255.133.215:80/library/nginx:stable-otel
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: bill-web-nginx

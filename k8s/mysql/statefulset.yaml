@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  namespace: learn
+  labels:
+    app: mysql
+
+spec:
+  serviceName: mysql-svc
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: mysql
+
+  template:
+    metadata:
+      labels:
+        app: mysql
+
+    spec:
+      containers:
+      - name: mysql
+        image: 10.255.133.215/library/mysql:8.0.25
+        imagePullPolicy: IfNotPresent
+
+        ports:
+        - containerPort: 3306
+
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: bill-app-secret
+              key: DB_ROOT_PASSWORD
+
+        - name: MYSQL_DATABASE
+          value: billapp
+
+        - name: MYSQL_USER
+          value: billapp
+
+        - name: MYSQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: bill-app-secret
+              key: DB_PASSWORD
+
+        volumeMounts:
+        - name: mysql-data
+          mountPath: /var/lib/mysql
+
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: "1"
+            memory: 1Gi
+
+      volumes:
+      - name: mysql-data
+        persistentVolumeClaim:
+          claimName: mysql-pvc
